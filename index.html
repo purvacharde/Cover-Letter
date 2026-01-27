@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cover Letter Builder</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1 class="site-name">ResumeGen-AI</h1>
+            <nav>
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="pages/samples.html" class="nav-link">Formats</a>
+                <a href="pages/pricing.html" class="nav-link">Pricing</a>
+                <a href="pages/contact.html" class="nav-link">Contact</a>
+                <button id="darkModeToggle" class="dark-mode-btn">🌙</button>
+            </nav>
+        </div>
+    </header>
+    <div class="container">
+
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <h1 class="hero-title">Create Professional Cover Letters with AI</h1>
+            <p class="hero-subtitle">Stand out from the crowd with our AI-powered cover letter builder. Choose from 15+ professional templates and get hired faster.</p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">15+</span>
+                    <span class="stat-label">Templates</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">1000+</span>
+                    <span class="stat-label">Success Stories</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">24/7</span>
+                    <span class="stat-label">AI Support</span>
+                </div>
+            </div>
+            <button class="cta-button" onclick="document.getElementById('coverLetterForm').scrollIntoView({behavior: 'smooth'})">Get Started Free</button>
+        </div>
+
+        <!-- Features Section -->
+        <div class="features-section">
+            <h2>Why Choose ResumeGen-AI?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI-Powered Writing</h3>
+                    <p>Our advanced AI analyzes your input and creates personalized, professional cover letters that highlight your strengths.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📝</div>
+                    <h3>15+ Templates</h3>
+                    <p>Choose from a variety of professionally designed templates tailored for different industries and career levels.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Instant Generation</h3>
+                    <p>Get your cover letter in seconds. No waiting, no hassle – just fill in your details and let our AI do the rest.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📄</div>
+                    <h3>Multiple Formats</h3>
+                    <p>Download your cover letter as PDF or text file, ready to attach to your job applications.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>Free to Start</h3>
+                    <p>Begin with our free plan and upgrade when you're ready. No hidden fees or subscriptions required.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Secure & Private</h3>
+                    <p>Your data is safe with us. We use industry-standard encryption to protect your personal information.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Testimonials Section -->
+        <div class="testimonials-section">
+            <h2>What Our Users Say</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"ResumeGen-AI helped me land my dream job! The AI-generated cover letter was spot-on and got me noticed by recruiters."</p>
+                        <div class="testimonial-author">
+                            <strong>Sarah Johnson</strong>
+                            <span>Software Engineer at TechCorp</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"I was struggling with writing cover letters, but this tool made it so easy. The templates are professional and the AI suggestions were perfect."</p>
+                        <div class="testimonial-author">
+                            <strong>Mike Chen</strong>
+                            <span>Marketing Manager at BrandCo</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"As a recent graduate, I needed help with my job applications. ResumeGen-AI gave me the confidence to apply to top companies."</p>
+                        <div class="testimonial-author">
+                            <strong>Emily Davis</strong>
+                            <span>Junior Analyst at FinancePlus</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="homePage">
+            <h1 class="h1">Cover Letter Builder</h1>
+            <form id="coverLetterForm">
+                <!-- Progress Indicator -->
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-step active" data-step="1">
+                            <span class="step-number">1</span>
+                            <span class="step-label">Personal Info</span>
+                        </div>
+                        <div class="progress-step" data-step="2">
+                            <span class="step-number">2</span>
+                            <span class="step-label">Job Info</span>
+                        </div>
+                        <div class="progress-step" data-step="3">
+                            <span class="step-number">3</span>
+                            <span class="step-label">Template</span>
+                        </div>
+                    </div>
+                </div>
+
+                <h2>Personal Information</h2>
+                <label for="name">Full Name:</label>
+                <input type="text" id="name" required>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" required>
+
+                <label for="phone">Phone:</label>
+                <input type="tel" id="phone" required>
+
+                <label for="address">Address:</label>
+                <textarea id="address" required></textarea>
+
+                <h2>Job Information</h2>
+                <label for="jobTitle">Job Title:</label>
+                <input type="text" id="jobTitle" required>
+
+                <label for="company">Company:</label>
+                <input type="text" id="company" required>
+
+                <label for="skills">Skills (comma-separated):</label>
+                <input type="text" id="skills" required>
+
+                <label for="experience">Experience:</label>
+                <textarea id="experience" required></textarea>
+
+                <h2>Template Selection</h2>
+                <div class="template-grid">
+                    <div class="template-card" data-template="formal" onclick="selectTemplate('formal')">
+                        <h3>Formal</h3>
+                        <p>Traditional and professional tone for corporate environments.</p>
+                        <button type="button" onclick="event.stopPropagation(); previewTemplate('formal')">Preview</button>
+                    </div>
+                    <div class="template-card" data-template="creative" onclick="selectTemplate('creative')">
+                        <h3>Creative</h3>
+                        <p>Engaging and innovative style for creative industries.</p>
+                        <button type="button" onclick="event.stopPropagation(); previewTemplate('creative')">Preview</button>
+                    </div>
+                    <div class="template-card" data-template="concise" onclick="selectTemplate('concise')">
+                        <h3>Concise</h3>
+                        <p>Direct and to-the-point approach for quick impact.</p>
+                        <button type="button" onclick="event.stopPropagation(); previewTemplate('concise')">Preview</button>
+                    </div>
+                    <div class="template-card" data-template="modern" onclick="selectTemplate('modern')">
+                        <h3>Modern</h3>
+                        <p>Contemporary language with a fresh perspective.</p>
+                        <button type="button" onclick="event.stopPropagation(); previewTemplate('modern')">Preview</button>
+                    </div>
+                    <div class="template-card" data-template="storytelling" onclick="selectTemplate('storytelling')">
+                        <h3>Storytelling</h3>
+                        <p>Narrative-driven approach that engages readers.</p>
+                        <button type="button" onclick="event.stopPropagation(); previewTemplate('storytelling')">Preview</button>
+                    </div>
+                    <div class="template-card" data-template="professional" onclick="selectTemplate('professional')">
+                        <h3>Professional (Premium)</h3>
+                        <p>Executive-level communication for senior roles.</p>
+                        <button type="button" onclick="event.stopPropagation(); previewTemplate('professional')">Preview</button>
+                    </div>
+                    <div class="template-card" data-template="entrylevel" onclick="selectTemplate('entrylevel')">
+                        <h3>Entry-Level (Premium)</h3>
+                        <p>Perfect for recent graduates and career starters.</p>
+                        <button type="button" onclick="event.stopPropagation(); previewTemplate('entrylevel')">Preview</button>
+                    </div>
+                    <div class="template-card" data-template="tech" onclick="selectTemplate('tech')">
+                        <h3>Tech</h3>
+                        <p>Technical focus with industry-specific terminology.</p>
+                        <button type="button" onclick="event.stopPropagation(); previewTemplate('tech')">Preview</button>
+                    </div>
+                    <div class="template-card" data-template="marketing" onclick="selectTemplate('marketing')">
+                        <h3>Marketing</h3>
+                        <p>Brand-focused language for marketing professionals.</p>
+                        <button type="button" onclick="event.stopPropagation(); previewTemplate('marketing')">Preview</button>
+                    </div>
+                    <div class="template-card" data-template="finance" onclick="selectTemplate('finance')">
+                        <h3>Finance</h3>
+                        <p>Analytical and results-oriented for financial roles.</p>
+                        <button type="button" onclick="event.stopPropagation(); previewTemplate('finance')">Preview</button>
+                    </div>
+                    <div class="template-card" data-template="executive" onclick="selectTemplate('executive')">
+                        <h3>Executive</h3>
+                        <p>Leadership-focused for C-level and senior management.</p>
+                        <button type="button" onclick="event.stopPropagation(); previewTemplate('executive')">Preview</button>
+                    </div>
+                    <div class="template-card" data-template="academic" onclick="selectTemplate('academic')">
+                        <h3>Academic</h3>
+                        <p>Scholarly tone for research and educational positions.</p>
+                        <button type="button" onclick="event.stopPropagation(); previewTemplate('academic')">Preview</button>
+                    </div>
+                    <div class="template-card" data-template="sales" onclick="selectTemplate('sales')">
+                        <h3>Sales</h3>
+                        <p>Persuasive and relationship-building for sales roles.</p>
+                        <button type="button" onclick="event.stopPropagation(); previewTemplate('sales')">Preview</button>
+                    </div>
+                    <div class="template-card" data-template="healthcare" onclick="selectTemplate('healthcare')">
+                        <h3>Healthcare</h3>
+                        <p>Care-focused language for medical and healthcare fields.</p>
+                        <button type="button" onclick="event.stopPropagation(); previewTemplate('healthcare')">Preview</button>
+                    </div>
+                </div>
+                <!-- Hidden radio buttons for form submission -->
+                <input type="radio" name="template" value="formal" checked style="display: none;">
+                <input type="radio" name="template" value="creative" style="display: none;">
+                <input type="radio" name="template" value="concise" style="display: none;">
+                <input type="radio" name="template" value="modern" style="display: none;">
+                <input type="radio" name="template" value="storytelling" style="display: none;">
+                <input type="radio" name="template" value="professional" style="display: none;">
+                <input type="radio" name="template" value="entrylevel" style="display: none;">
+                <input type="radio" name="template" value="tech" style="display: none;">
+                <input type="radio" name="template" value="marketing" style="display: none;">
+                <input type="radio" name="template" value="finance" style="display: none;">
+                <input type="radio" name="template" value="executive" style="display: none;">
+                <input type="radio" name="template" value="academic" style="display: none;">
+                <input type="radio" name="template" value="sales" style="display: none;">
+                <input type="radio" name="template" value="healthcare" style="display: none;">
+
+                <button type="button" onclick="showPreview()">Preview</button>
+                <button type="submit">Generate Cover Letter</button>
+                <button type="button" onclick="saveDraft()">Save Draft</button>
+                <button type="button" onclick="loadDraft()">Load Draft</button>
+            </form>
+
+            <div id="coverLetterOutput" class="hidden">
+                <h2>Your Cover Letter</h2>
+                <div id="coverLetterContent"></div>
+                <button id="downloadBtn">Download as Text</button>
+                <button onclick="downloadPDF()">Download as PDF</button>
+                <button onclick="editLetter()">Edit</button>
+            </div>
+        </div>
+
+        <!-- Preview Modal -->
+        <div id="previewModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="document.getElementById('previewModal').style.display='none'">&times;</span>
+                <h2>Preview Cover Letter</h2>
+                <div id="previewContent"></div>
+                <button onclick="editLetter()">Edit</button>
+                <button onclick="document.getElementById('previewModal').style.display='none'">Close</button>
+            </div>
+        </div>
+
+        <!-- Edit Modal -->
+        <div id="editModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="document.getElementById('editModal').style.display='none'">&times;</span>
+                <h2>Edit Cover Letter</h2>
+                <textarea id="editTextarea" rows="20" cols="80"></textarea>
+                <button onclick="saveEditedLetter()">Save Changes</button>
+                <button onclick="document.getElementById('editModal').style.display='none'">Cancel</button>
+            </div>
+        </div>
+
+        <!-- Template Preview Modal -->
+        <div id="templatePreviewModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="document.getElementById('templatePreviewModal').style.display='none'">&times;</span>
+                <h2>Template Preview</h2>
+                <div id="templatePreviewContent"></div>
+                <button onclick="document.getElementById('templatePreviewModal').style.display='none'">Close</button>
+            </div>
+        </div>
+
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

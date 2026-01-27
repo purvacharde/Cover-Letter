@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - ResumeGen-AI</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/payment.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1 class="site-name">ResumeGen-AI</h1>
+            <nav>
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="samples.html" class="nav-link">Formats</a>
+                <a href="pricing.html" class="nav-link active">Pricing</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <button id="darkModeToggle" class="dark-mode-btn">🌙</button>
+            </nav>
+        </div>
+    </header>
+    <div class="container"style="padding-top: 120px
+        <h1>Complete Your Purchase</h1>
+        <div class="payment-form">
+            <div class="plan-summary">
+                <h3 id="planName">Selected Plan</h3>
+                <p id="planPrice">$0</p>
+            </div>
+            <form id="paymentForm">
+                <h3>Payment Information</h3>
+                <label for="cardNumber">Card Number:</label>
+                <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" required>
+
+                <label for="expiry">Expiry Date:</label>
+                <input type="text" id="expiry" placeholder="MM/YY" required>
+
+                <label for="cvv">CVV:</label>
+                <input type="text" id="cvv" placeholder="123" required>
+
+                <label for="nameOnCard">Name on Card:</label>
+                <input type="text" id="nameOnCard" required>
+
+                <button type="submit" class="payment-btn">Complete Payment</button>
+            </form>
+        </div>
+    </div>
+    <script src="../js/script.js"></script>
+    <script>
+        initializeDarkMode();
+    </script>

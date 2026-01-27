@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing - ResumeGen-AI</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📄</text></svg>">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/pricing.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1 class="site-name">ResumeGen-AI</h1>
+            <nav>
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="samples.html" class="nav-link">Formats</a>
+                <a href="pricing.html" class="nav-link active">Pricing</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <button id="darkModeToggle" class="dark-mode-btn">🌙</button>
+            </nav>
+        </div>
+    </header>
+    <div class="container">
+        <div class="pricing-header">
+            <h1>Choose Your Plan</h1>
+            <p class="pricing-subtitle">Start building professional cover letters with our AI-powered templates</p>
+
+            <!-- Billing Toggle -->
+            <div class="billing-toggle">
+                <span class="billing-label">Monthly</span>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="billingToggle">
+                    <span class="toggle-slider"></span>
+                </label>
+                <span class="billing-label">Annual</span>
+                <span class="savings-badge">Save 20%</span>
+            </div>
+        </div>
+
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <div class="card-header">
+                    <h3>Free</h3>
+                    <div class="price-container">
+                        <span class="price">$0</span>
+                        <span class="period">/month</span>
+                    </div>
+                </div>
+                <ul class="features-list">
+                    <li><i class="feature-icon">✓</i> 5 Basic Templates</li>
+                    <li><i class="feature-icon">✓</i> Text Download</li>
+                    <li><i class="feature-icon">✓</i> Basic Support</li>
+                    <li><i class="feature-icon">✗</i> PDF Download</li>
+                    <li><i class="feature-icon">✗</i> Premium Templates</li>
+                </ul>
+                <button class="pricing-btn free-btn" onclick="window.location.href='index.html'">Get Started Free</button>
+            </div>
+
+            <div class="pricing-card featured">
+                <div class="popular-badge">Most Popular</div>
+                <div class="card-header">
+                    <h3>Basic</h3>
+                    <div class="price-container">
+                        <span class="price" data-monthly="9.99" data-annual="7.99">$9.99</span>
+                        <span class="period">/month</span>
+                    </div>
+                    <div class="annual-price">or $95.88/year</div>
+                </div>
+                <ul class="features-list">
+                    <li><i class="feature-icon">✓</i> Everything in Free</li>
+                    <li><i class="feature-icon">✓</i> PDF Download</li>
+                    <li><i class="feature-icon">✓</i> Preview & Edit</li>
+                    <li><i class="feature-icon">✓</i> Save Drafts</li>
+                    <li><i class="feature-icon">✓</i> Priority Support</li>
+                    <li><i class="feature-icon">✓</i> 10+ Templates</li>
+                </ul>
+                <button class="pricing-btn" onclick="window.location.href='payment.html?plan=basic'">Start Free Trial</button>
+            </div>
+
+            <div class="pricing-card">
+                <div class="card-header">
+                    <h3>Premium</h3>
+                    <div class="price-container">
+                        <span class="price" data-monthly="19.99" data-annual="15.99">$19.99</span>
+                        <span class="period">/month</span>
+                    </div>
+                    <div class="annual-price">or $191.88/year</div>
+                </div>
+                <ul class="features-list">
+                    <li><i class="feature-icon">✓</i> Everything in Basic</li>
+                    <li><i class="feature-icon">✓</i> 4 Premium Templates</li>
+                    <li><i class="feature-icon">✓</i> Advanced Customization</li>
+                    <li><i class="feature-icon">✓</i> Unlimited Downloads</li>
+                    <li><i class="feature-icon">✓</i> 24/7 Priority Support</li>
+                    <li><i class="feature-icon">✓</i> Custom Branding</li>
+                </ul>
+                <button class="pricing-btn" onclick="window.location.href='payment.html?plan=premium'">Start Free Trial</button>
+            </div>
+        </div>
+
+        <!-- Feature Comparison Table -->
+        <div class="comparison-section">
+            <h2>Compare All Features</h2>
+            <div class="comparison-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Features</th>
+                            <th>Free</th>
+                            <th>Basic</th>
+                            <th>Premium</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Templates Available</td>
+                            <td>5 Basic</td>
+                            <td>10+ Basic</td>
+                            <td>All Templates</td>
+                        </tr>
+                        <tr>
+                            <td>Download Formats</td>
+                            <td>Text Only</td>
+                            <td>Text + PDF</td>
+                            <td>Text + PDF</td>
+                        </tr>
+                        <tr>
+                            <td>Preview & Edit</td>
+                            <td>✗</td>
+                            <td>✓</td>
+                            <td>✓</td>
+                        </tr>
+                        <tr>
+                            <td>Save Drafts</td>
+                            <td>✗</td>
+                            <td>✓</td>
+                            <td>✓</td>
+                        </tr>
+                        <tr>
+                            <td>Customer Support</td>
+                            <td>Basic</td>
+                            <td>Priority</td>
+                            <td>24/7 Priority</td>
+                        </tr>
+                        <tr>
+                            <td>Premium Templates</td>
+                            <td>✗</td>
+                            <td>✗</td>
+                            <td>✓</td>
+                        </tr>
+                        <tr>
+                            <td>Advanced Customization</td>
+                            <td>✗</td>
+                            <td>✗</td>
+                            <td>✓</td>
+                        </tr>
+                        <tr>
+                            <td>Custom Branding</td>
+                            <td>✗</td>
+                            <td>✗</td>
+                            <td>✓</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Testimonials -->
+        <div class="testimonials-section">
+            <h2>What Our Users Say</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p>"ResumeGen-AI helped me land my dream job! The templates are professional and the customization options are amazing."</p>
+                    <div class="testimonial-author">
+                        <strong>Sarah Johnson</strong><br>
+                        <span>Marketing Manager</span>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p>"The premium templates made my application stand out. Worth every penny for the quality and support."</p>
+                    <div class="testimonial-author">
+                        <strong>Mike Chen</strong><br>
+                        <span>Software Engineer</span>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p>"Easy to use and professional results. The free plan got me started, and I upgraded for the advanced features."</p>
+                    <div class="testimonial-author">
+                        <strong>Emily Davis</strong><br>
+                        <span>Business Analyst</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="faq-section">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h4>Can I cancel my subscription anytime?</h4>
+                    <p>Yes, you can cancel your subscription at any time. You'll continue to have access to premium features until the end of your billing period.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Do you offer refunds?</h4>
+                    <p>We offer a 30-day money-back guarantee. If you're not satisfied with your subscription, contact our support team for a full refund.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Can I switch between plans?</h4>
+                    <p>Absolutely! You can upgrade or downgrade your plan at any time. Changes take effect immediately, and billing adjusts accordingly.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Is my data secure?</h4>
+                    <p>Yes, we use industry-standard encryption and security measures to protect your personal information and documents.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Do you offer team or enterprise plans?</h4>
+                    <p>Yes! Contact our sales team for custom enterprise solutions with advanced features, priority support, and volume discounts.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>What payment methods do you accept?</h4>
+                    <p>We accept all major credit cards, PayPal, and bank transfers for annual plans.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="cta-section">
+            <h2>Ready to Create Professional Cover Letters?</h2>
+            <p>Join thousands of job seekers who have successfully landed their dream jobs with ResumeGen-AI.</p>
+            <div class="cta-buttons">
+                <button class="cta-btn primary" onclick="window.location.href='../index.html'">Start Free Trial</button>
+                <button class="cta-btn secondary" onclick="window.location.href='contact.html'">Contact Sales</button>
+            </div>
+        </div>
+    </div>
+    <script src="../js/script.js"></script>
+    <script>
+        initializeDarkMode();
+    </script>
+    <script src="../js/pricing.js"></script>
+</body>
+</html>
+            </div>
+
+            <div class="pricing-card">
+                <div class="card-header">
+                    <h3>Premium</h3>
+                    <div class="price-container">
+                        <span class="price" data-monthly="19.99" data-annual="15.99">$19.99</span>
+                        <span class="period">/month</span>
+                    </div>
+                    <div class="annual-price">or $191.88/year</div>
+                </div>
+                <ul class="features-list">
+                    <li><i class="feature-icon">✓</i> Everything in Basic</li>
+                    <li><i class="feature-icon">✓</i> 4 Premium Templates</li>
+                    <li><i class="feature-icon">✓</i> Advanced Customization</li>
+                    <li><i class="feature-icon">✓</i> Unlimited Downloads</li>
+                    <li><i class="feature-icon">✓</i> 24/7 Priority Support</li>
+                    <li><i class="feature-icon">✓</i> Custom Branding</li>
+                </ul>
+                <button class="pricing-btn" onclick="window.location.href='payment.html?plan=premium'">Start Free Trial</button>
+            </div>
+        </div>
+
+        <!-- Feature Comparison Table -->
+        <div class="comparison-section">
+            <h2>Compare All Features</h2>
+            <div class="comparison-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Features</th>
+                            <th>Free</th>
+                            <th>Basic</th>
+                            <th>Premium</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Templates Available</td>
+                            <td>5 Basic</td>
+                            <td>10+ Basic</td>
+                            <td>All Templates</td>
+                        </tr>
+                        <tr>
+                            <td>Download Formats</td>
+                            <td>Text Only</td>
+                            <td>Text + PDF</td>
+                            <td>Text + PDF</td>
+                        </tr>
+                        <tr>
+                            <td>Preview & Edit</td>
+                            <td>✗</td>
+                            <td>✓</td>
+                            <td>✓</td>
+                        </tr>
+                        <tr>
+                            <td>Save Drafts</td>
+                            <td>✗</td>
+                            <td>✓</td>
+                            <td>✓</td>
+                        </tr>
+                        <tr>
+                            <td>Customer Support</td>
+                            <td>Basic</td>
+                            <td>Priority</td>
+                            <td>24/7 Priority</td>
+                        </tr>
+                        <tr>
+                            <td>Premium Templates</td>
+                            <td>✗</td>
+                            <td>✗</td>
+                            <td>✓</td>
+                        </tr>
+                        <tr>
+                            <td>Advanced Customization</td>
+                            <td>✗</td>
+                            <td>✗</td>
+                            <td>✓</td>
+                        </tr>
+                        <tr>
+                            <td>Custom Branding</td>
+                            <td>✗</td>
+                            <td>✗</td>
+                            <td>✓</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Testimonials -->
+        <div class="testimonials-section">
+            <h2>What Our Users Say</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p>"ResumeGen-AI helped me land my dream job! The templates are professional and the customization options are amazing."</p>
+                    <div class="testimonial-author">
+                        <strong>Sarah Johnson</strong><br>
+                        <span>Marketing Manager</span>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p>"The premium templates made my application stand out. Worth every penny for the quality and support."</p>
+                    <div class="testimonial-author">
+                        <strong>Mike Chen</strong><br>
+                        <span>Software Engineer</span>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p>"Easy to use and professional results. The free plan got me started, and I upgraded for the advanced features."</p>
+                    <div class="testimonial-author">
+                        <strong>Emily Davis</strong><br>
+                        <span>Business Analyst</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="faq-section">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h4>Can I cancel my subscription anytime?</h4>
+                    <p>Yes, you can cancel your subscription at any time. You'll continue to have access to premium features until the end of your billing period.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Do you offer refunds?</h4>
+                    <p>We offer a 30-day money-back guarantee. If you're not satisfied with your subscription, contact our support team for a full refund.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Can I switch between plans?</h4>
+                    <p>Absolutely! You can upgrade or downgrade your plan at any time. Changes take effect immediately, and billing adjusts accordingly.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Is my data secure?</h4>
+                    <p>Yes, we use industry-standard encryption and security measures to protect your personal information and documents.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Do you offer team or enterprise plans?</h4>
+                    <p>Yes! Contact our sales team for custom enterprise solutions with advanced features, priority support, and volume discounts.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>What payment methods do you accept?</h4>
+                    <p>We accept all major credit cards, PayPal, and bank transfers for annual plans.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="cta-section">
+            <h2>Ready to Create Professional Cover Letters?</h2>
+            <p>Join thousands of job seekers who have successfully landed their dream jobs with ResumeGen-AI.</p>
+            <div class="cta-buttons">
+                <button class="cta-btn primary" onclick="window.location.href='index.html'">Start Free Trial</button>
+                <button class="cta-btn secondary" onclick="window.location.href='contact.html'">Contact Sales</button>
+            </div>
+        </div>
+    </div>
+    <script src="pricing.js"></script>
+</body>
+</html>

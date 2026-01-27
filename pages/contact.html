@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Cover Letter Builder</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📄</text></svg>">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/contact.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1 class="site-name">ResumeGen-AI</h1>
+            <nav>
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="samples.html" class="nav-link">Formats</a>
+                <a href="pricing.html" class="nav-link">Pricing</a>
+                <a href="contact.html" class="nav-link active">Contact</a>
+                <button id="darkModeToggle" class="dark-mode-btn">🌙</button>
+            </nav>
+        </div>
+    </header>
+    <div class="container">
+        <h1>Contact Us</h1>
+        <p>We'd love to hear from you! Whether you have questions about our Cover Letter Builder, need support, or want to share feedback, feel free to reach out.</p>
+
+        <div class="contact-form-container">
+            <form id="contactForm">
+                <h2>Send us a message</h2>
+                <label for="contactName">Name:</label>
+                <input type="text" id="contactName" required>
+
+                <label for="contactEmail">Email:</label>
+                <input type="email" id="contactEmail" required>
+
+                <label for="contactSubject">Subject:</label>
+                <input type="text" id="contactSubject" required>
+
+                <label for="contactMessage">Message:</label>
+                <textarea id="contactMessage" rows="6" required></textarea>
+
+                <button type="submit" class="contact-submit-btn">Send Message</button>
+            </form>
+        </div>
+
+        <div class="contact-info">
+            <h2>Get in touch</h2>
+            <div class="contact-details">
+                <div class="contact-item">
+                    <h3>Email</h3>
+                    <p>support@resumegen-ai.com</p>
+                </div>
+                <div class="contact-item">
+                    <h3>Phone</h3>
+                    <p>+1 (555) 123-4567</p>
+                </div>
+                <div class="contact-item">
+                    <h3>Address</h3>
+                    <p>123 Innovation Drive<br>Tech City, TC 12345</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="../js/script.js"></script>
+    <script>
+        initializeDarkMode();
+    </script>
+    <script src="../js/contact.js"></script>
+</body>
+</html>
