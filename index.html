@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cover Letter Builder</title>
-    <link rel="stylesheet" href="css/global.css">
-    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="global.css">
+    <link rel="stylesheet" href="index.css">
 </head>
 <body>
     <header>
@@ -13,9 +13,9 @@
             <h1 class="site-name">ResumeGen-AI</h1>
             <nav>
                 <a href="index.html" class="nav-link active">Home</a>
-                <a href="pages/samples.html" class="nav-link">Formats</a>
-                <a href="pages/pricing.html" class="nav-link">Pricing</a>
-                <a href="pages/contact.html" class="nav-link">Contact</a>
+                <a href="samples.html" class="nav-link">Formats</a>
+                <a href="pricing.html" class="nav-link">Pricing</a>
+                <a href="contact.html" class="nav-link">Contact</a>
                 <button id="darkModeToggle" class="dark-mode-btn">🌙</button>
             </nav>
         </div>
@@ -250,55 +250,61 @@
                 <input type="radio" name="template" value="sales" style="display: none;">
                 <input type="radio" name="template" value="healthcare" style="display: none;">
 
-                <button type="button" onclick="showPreview()">Preview</button>
-                <button type="submit">Generate Cover Letter</button>
-                <button type="button" onclick="saveDraft()">Save Draft</button>
-                <button type="button" onclick="loadDraft()">Load Draft</button>
+                <button id="previewBtn" type="button" class="btn btn--secondary" aria-controls="previewModal" onclick="showPreview()" title="Preview your cover letter">Preview</button>
+                <button id="generateBtn" type="submit" class="btn btn--secondary">Generate Cover Letter</button>
+                <button id="saveDraftBtn" type="button" class="btn btn--muted" onclick="saveDraft()">Save Draft</button>
+                <button id="loadDraftBtn" type="button" class="btn btn--secondary" onclick="loadDraft()">Load Draft</button>
             </form>
 
             <div id="coverLetterOutput" class="hidden">
                 <h2>Your Cover Letter</h2>
                 <div id="coverLetterContent"></div>
-                <button id="downloadBtn">Download as Text</button>
-                <button onclick="downloadPDF()">Download as PDF</button>
-                <button onclick="editLetter()">Edit</button>
+                <button id="downloadBtn" type="button" class="btn btn--muted">Download as Text</button>
+                <button type="button" class="btn btn--muted" onclick="downloadPDF()">Download as PDF</button>
+                <button class="btn btn--secondary" onclick="editLetter()">Edit</button>
             </div>
         </div>
 
         <!-- Preview Modal -->
-        <div id="previewModal" class="modal">
+        <div id="previewModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="previewModalTitle">
             <div class="modal-content">
-                <span class="close" onclick="document.getElementById('previewModal').style.display='none'">&times;</span>
-                <h2>Preview Cover Letter</h2>
+                <button type="button" class="close btn btn--muted" aria-label="Close preview" onclick="closeModal('previewModal')">&times;</button>
+                <h2 id="previewModalTitle">Preview Cover Letter</h2>
                 <div id="previewContent"></div>
-                <button onclick="editLetter()">Edit</button>
-                <button onclick="document.getElementById('previewModal').style.display='none'">Close</button>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn--muted" onclick="editLetter()">Edit</button>
+                    <button class="btn btn--muted" onclick="closeModal('previewModal')">Close</button>
+                </div>
             </div>
         </div>
 
         <!-- Edit Modal -->
-        <div id="editModal" class="modal">
+        <div id="editModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="editModalTitle">
             <div class="modal-content">
-                <span class="close" onclick="document.getElementById('editModal').style.display='none'">&times;</span>
-                <h2>Edit Cover Letter</h2>
+                <button type="button" class="close btn btn--muted" aria-label="Close editor" onclick="closeModal('editModal')">&times;</button>
+                <h2 id="editModalTitle">Edit Cover Letter</h2>
                 <textarea id="editTextarea" rows="20" cols="80"></textarea>
-                <button onclick="saveEditedLetter()">Save Changes</button>
-                <button onclick="document.getElementById('editModal').style.display='none'">Cancel</button>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn--muted" onclick="saveEditedLetter()">Save Changes</button>
+                    <button type="button" class="btn btn--muted" onclick="closeModal('editModal')">Cancel</button>
+                </div>
             </div>
         </div>
 
         <!-- Template Preview Modal -->
-        <div id="templatePreviewModal" class="modal">
+        <div id="templatePreviewModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="templatePreviewModalTitle">
             <div class="modal-content">
-                <span class="close" onclick="document.getElementById('templatePreviewModal').style.display='none'">&times;</span>
-                <h2>Template Preview</h2>
+                <button type="button" class="close btn btn--muted" aria-label="Close template preview" onclick="closeModal('templatePreviewModal')">&times;</button>
+                <h2 id="templatePreviewModalTitle">Template Preview</h2>
                 <div id="templatePreviewContent"></div>
-                <button onclick="document.getElementById('templatePreviewModal').style.display='none'">Close</button>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn--muted" onclick="closeModal('templatePreviewModal')">Close</button>
+                </div>
             </div>
         </div>
 
     </div>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script src="js/script.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>

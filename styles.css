@@ -358,39 +358,110 @@ button:hover {
 
 /* Modal Styles */
 .modal {
-    display: none;
+    /* keep DOM available for transitions */
+    display: flex;
+    align-items: center;
+    justify-content: center;
     position: fixed;
+    inset: 0;
     z-index: 1000;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    overflow: auto;
-    background-color: rgba(0,0,0,0.4);
+    padding: 32px 20px;
+    background-color: rgba(2,6,23,0.5);
+    backdrop-filter: blur(6px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 220ms ease, visibility 220ms ease;
+}
+
+.modal.show {
+    opacity: 1;
+    visibility: visible;
 }
 
 .modal-content {
-    background-color: #fefefe;
-    margin: 15% auto;
-    padding: 20px;
-    border: 1px solid #888;
-    width: 80%;
-    max-width: 600px;
-    border-radius: 10px;
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 760px;
+    border-radius: 12px;
+    padding: 22px;
+    border: 1px solid rgba(12,20,40,0.04);
+    box-shadow: 0 18px 80px rgba(2,6,23,0.18);
+    transform: translateY(12px) scale(0.98);
+    opacity: 0;
+    transition: transform 220ms ease, opacity 220ms ease;
+    max-height: calc(100vh - 120px);
+    overflow: auto;
+    position: relative;
+}
+
+.modal.show .modal-content {
+    transform: translateY(0) scale(1);
+    opacity: 1;
 }
 
 .close {
-    color: #aaa;
-    float: right;
-    font-size: 28px;
-    font-weight: bold;
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    color: #6b7280;
+    font-size: 24px;
+    font-weight: 700;
     cursor: pointer;
+    background: transparent;
+    border: none;
+    padding: 6px;
+    border-radius: 6px;
 }
 
 .close:hover,
 .close:focus {
-    color: black;
-    text-decoration: none;
+    color: var(--accent-2);
+    outline: 2px solid rgba(11,94,215,0.12);
+    outline-offset: 2px;
+}
+
+.modal-content h2 { margin-top: 0; margin-bottom: 8px; }
+.modal-body { margin-top: 8px; }
+
+.modal-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 18px;
+}
+
+/* Make modal actions look more formal and compact */
+.modal .btn {
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.modal .btn--primary {
+    box-shadow: 0 6px 16px rgba(15,111,255,0.08);
+}
+.modal .btn--secondary {
+    border-color: rgba(11,94,215,0.08);
+}
+
+.btn:focus {
+    outline: 3px solid rgba(11,94,215,0.16);
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+@media (max-width: 480px) {
+    .modal {
+        padding: 18px;
+    }
+
+    .modal-content {
+        max-width: 100%;
+        padding: 16px;
+        border-radius: 10px;
+        max-height: calc(100vh - 80px);
+    }
 }
 
 /* Pricing Styles */

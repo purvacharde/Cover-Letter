@@ -35,6 +35,9 @@ function initializeProgressIndicator() {
     const progressBar = document.querySelector('.progress-bar');
     const progressSteps = document.querySelectorAll('.progress-step');
 
+    // Guard: only initialize if the expected elements exist (prevents errors on other pages)
+    if (!form || !progressBar || progressSteps.length === 0) return;
+
     function updateProgress() {
         const personalInfoFields = ['name', 'email', 'phone', 'address'];
         const jobInfoFields = ['jobTitle', 'company', 'skills', 'experience'];
@@ -42,7 +45,10 @@ function initializeProgressIndicator() {
         let completedSteps = 0;
 
         // Check Personal Info step
-        const personalComplete = personalInfoFields.every(field => document.getElementById(field).value.trim() !== '');
+        const personalComplete = personalInfoFields.every(field => {
+            const el = document.getElementById(field);
+            return el && el.value.trim() !== '';
+        });
         if (personalComplete) {
             progressSteps[0].classList.add('completed');
             completedSteps++;
@@ -51,7 +57,10 @@ function initializeProgressIndicator() {
         }
 
         // Check Job Info step
-        const jobComplete = jobInfoFields.every(field => document.getElementById(field).value.trim() !== '');
+        const jobComplete = jobInfoFields.every(field => {
+            const el = document.getElementById(field);
+            return el && el.value.trim() !== '';
+        });
         if (jobComplete) {
             progressSteps[1].classList.add('completed');
             completedSteps++;
@@ -79,17 +88,28 @@ function initializeProgressIndicator() {
 window.addEventListener('load', function() {
     const selectedTemplate = localStorage.getItem('selectedTemplate');
     if (selectedTemplate) {
-        // Pre-select the template
+        // Pre-select the template (radio) and update UI selection
         const radio = document.querySelector(`input[name="template"][value="${selectedTemplate}"]`);
         if (radio) {
             radio.checked = true;
+        }
+        // Also call selectTemplate if available to add visual selection and scroll into view
+        if (typeof selectTemplate === 'function') {
+            selectTemplate(selectedTemplate);
+        }
+        const selCard = document.querySelector(`.template-card[data-template="${selectedTemplate}"]`);
+        if (selCard) {
+            selCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
         // Clear the stored selection
         localStorage.removeItem('selectedTemplate');
     }
 
-    // Load saved draft if exists
-    loadDraft();
+    // Load saved draft if exists (only on cover letter page)
+    if (document.getElementById('coverLetterForm')) {
+        // Load silently on page load to avoid showing a toast every reload
+        loadDraft(true);
+    }
 
     // Check premium status
     checkPremiumStatus();
@@ -97,34 +117,41 @@ window.addEventListener('load', function() {
     // Initialize dark mode
     initializeDarkMode();
 
-    // Initialize progress indicator
-    initializeProgressIndicator();
+    // Initialize progress indicator (only if we're on the cover letter page)
+    if (document.getElementById('coverLetterForm')) {
+        initializeProgressIndicator();
+    }
 });
 
 // Form submission
-document.getElementById('coverLetterForm').addEventListener('submit', function(event) {
-    event.preventDefault();
+const _coverForm = document.getElementById('coverLetterForm');
+if (_coverForm) {
+    _coverForm.addEventListener('submit', function(event) {
+        event.preventDefault();
 
-    // Collect form data
-    const data = {
-        name: document.getElementById('name').value,
-        email: document.getElementById('email').value,
-        phone: document.getElementById('phone').value,
-        address: document.getElementById('address').value,
-        jobTitle: document.getElementById('jobTitle').value,
-        company: document.getElementById('company').value,
-        skills: document.getElementById('skills').value,
-        experience: document.getElementById('experience').value,
-        template: document.querySelector('input[name="template"]:checked').value
-    };
+        // Collect form data
+        const data = {
+            name: document.getElementById('name') ? document.getElementById('name').value : '',
+            email: document.getElementById('email') ? document.getElementById('email').value : '',
+            phone: document.getElementById('phone') ? document.getElementById('phone').value : '',
+            address: document.getElementById('address') ? document.getElementById('address').value : '',
+            jobTitle: document.getElementById('jobTitle') ? document.getElementById('jobTitle').value : '',
+            company: document.getElementById('company') ? document.getElementById('company').value : '',
+            skills: document.getElementById('skills') ? document.getElementById('skills').value : '',
+            experience: document.getElementById('experience') ? document.getElementById('experience').value : '',
+            template: (document.querySelector('input[name="template"]:checked') || {}).value || ''
+        };
 
-    // Generate cover letter based on template
-    const coverLetter = generateCoverLetter(data);
+        // Generate cover letter based on template
+        const coverLetter = generateCoverLetter(data);
 
-    // Display the cover letter
-    document.getElementById('coverLetterContent').textContent = coverLetter;
-    document.getElementById('coverLetterOutput').classList.remove('hidden');
-});
+        // Display the cover letter
+        const out = document.getElementById('coverLetterContent');
+        const outContainer = document.getElementById('coverLetterOutput');
+        if (out) out.textContent = coverLetter;
+        if (outContainer) outContainer.classList.remove('hidden');
+    });
+}
 
 function generateCoverLetter(data) {
     const templates = {
@@ -481,11 +508,13 @@ function saveDraft() {
         template: document.querySelector('input[name="template"]:checked')?.value || 'formal'
     };
     localStorage.setItem('coverLetterDraft', JSON.stringify(data));
-    alert('Draft saved!');
+    // Update UI and notify
+    updateLoadDraftButtonState();
+    showToast('Draft saved');
 }
 
 // Load draft
-function loadDraft() {
+function loadDraft(silent = false) {
     const draft = localStorage.getItem('coverLetterDraft');
     if (draft) {
         const data = JSON.parse(draft);
@@ -499,6 +528,11 @@ function loadDraft() {
         document.getElementById('experience').value = data.experience || '';
         const radio = document.querySelector(`input[name="template"][value="${data.template}"]`);
         if (radio) radio.checked = true;
+        // Update dependent UI
+        updatePreviewButtonState();
+        if (!silent) showToast('Draft loaded');
+    } else {
+        if (!silent) showToast('No saved draft found');
     }
 }
 
@@ -519,10 +553,157 @@ function checkPremiumStatus() {
     }
 }
 
-// Preview functionality
-function showPreview() {
+// Modal helpers with focus trapping and scroll lock
+function openModal(id) {
+    const modal = document.getElementById(id);
+    if (!modal) return;
+
+    // remember previously focused element to restore later
+    modal._previouslyFocused = document.activeElement;
+
+    // show modal and make accessible
+    modal.setAttribute('aria-hidden', 'false');
+    modal.classList.add('show');
+    document.body.style.overflow = 'hidden'; // lock background scroll
+
+    // collect focusable elements inside modal
+    const focusableSelector = 'a[href], area[href], input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), button:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])';
+    const focusable = Array.from(modal.querySelectorAll(focusableSelector));
+    const firstFocusable = focusable[0];
+    const lastFocusable = focusable[focusable.length - 1];
+
+    // If no focusable element, make the modal itself focusable
+    if (!firstFocusable) {
+        modal.setAttribute('tabindex', '-1');
+        setTimeout(() => { modal.focus(); }, 80);
+    } else {
+        setTimeout(() => { firstFocusable.focus(); }, 80);
+    }
+
+    // Key handler: Escape to close, Tab trapping, Enter/Space activate .close
+    function onKey(e) {
+        if (e.key === 'Escape') { e.preventDefault(); closeModal(id); return; }
+
+        if (e.key === 'Tab') {
+            if (focusable.length === 0) {
+                e.preventDefault();
+                return;
+            }
+            if (e.shiftKey) {
+                if (document.activeElement === firstFocusable || document.activeElement === modal) {
+                    e.preventDefault();
+                    lastFocusable.focus();
+                }
+            } else {
+                if (document.activeElement === lastFocusable) {
+                    e.preventDefault();
+                    firstFocusable.focus();
+                }
+            }
+        }
+
+        // Support keyboard activation on close control (Enter / Space)
+        if ((e.key === 'Enter' || e.key === ' ') && document.activeElement && document.activeElement.classList && document.activeElement.classList.contains('close')) {
+            e.preventDefault();
+            closeModal(id);
+        }
+    }
+
+    modal._escHandler = onKey;
+    document.addEventListener('keydown', onKey);
+
+    // Close on overlay click
+    modal._outsideHandler = function(event) {
+        if (event.target === modal) closeModal(id);
+    };
+    modal.addEventListener('mousedown', modal._outsideHandler);
+}
+
+function closeModal(id) {
+    const modal = document.getElementById(id);
+    if (!modal) return;
+
+    // hide modal
+    modal.setAttribute('aria-hidden', 'true');
+    modal.classList.remove('show');
+    document.body.style.overflow = '';
+
+    // cleanup handlers
+    if (modal._escHandler) { document.removeEventListener('keydown', modal._escHandler); delete modal._escHandler; }
+    if (modal._outsideHandler) { modal.removeEventListener('mousedown', modal._outsideHandler); delete modal._outsideHandler; }
+
+    // remove temporary tabindex if set
+    if (modal.hasAttribute('tabindex')) modal.removeAttribute('tabindex');
+
+    // restore focus
+    try { if (modal._previouslyFocused && modal._previouslyFocused.focus) modal._previouslyFocused.focus(); } catch (e) {}
+    delete modal._previouslyFocused;
+}
+
+// Preview button helpers
+function updatePreviewButtonState() {
+    const btn = document.getElementById('previewBtn');
+    if (!btn) return;
+    const isValid = validateForm();
+    if (isValid) {
+        btn.removeAttribute('disabled');
+        btn.setAttribute('aria-disabled', 'false');
+    } else {
+        btn.setAttribute('disabled', '');
+        btn.setAttribute('aria-disabled', 'true');
+    }
+}
+
+function attachPreviewButtonHandlers() {
+    const form = document.getElementById('coverLetterForm');
+    if (form) {
+        form.addEventListener('input', updatePreviewButtonState);
+        form.addEventListener('change', updatePreviewButtonState);
+    }
+    // also initialize on page load
+    updatePreviewButtonState();
+}
+
+// Load Draft button state helper
+function updateLoadDraftButtonState() {
+    const btn = document.getElementById('loadDraftBtn');
+    if (!btn) return;
+    const hasDraft = !!localStorage.getItem('coverLetterDraft');
+    if (hasDraft) {
+        btn.removeAttribute('disabled');
+        btn.setAttribute('aria-disabled', 'false');
+    } else {
+        btn.setAttribute('disabled', '');
+        btn.setAttribute('aria-disabled', 'true');
+    }
+}
+
+// Simple toast helper
+function showToast(message, timeout = 2200) {
+    const el = document.getElementById('toast');
+    if (!el) { alert(message); return; }
+    el.textContent = message;
+    el.classList.add('show');
+    clearTimeout(el._hideTimer);
+    el._hideTimer = setTimeout(() => { el.classList.remove('show'); }, timeout);
+}
+
+// Preview functionality with validation
+function showPreview(e) {
+    // if invoked from button, make sure it's enabled
+    const btn = document.getElementById('previewBtn');
+    if (btn && btn.disabled) return;
+
     if (!validateForm()) {
-        alert('Please fill in all required fields correctly.');
+        // keep subtle UX: focus first invalid field instead of an alert
+        const requiredFields = ['name','email','phone','address','jobTitle','company','skills','experience'];
+        for (const field of requiredFields) {
+            const el = document.getElementById(field);
+            if (el && el.value.trim() === '') {
+                el.focus();
+                break;
+            }
+        }
         return;
     }
 
@@ -535,29 +716,39 @@ function showPreview() {
         company: document.getElementById('company').value,
         skills: document.getElementById('skills').value,
         experience: document.getElementById('experience').value,
-        template: document.querySelector('input[name="template"]:checked').value
+        template: (document.querySelector('input[name="template"]:checked') || {}).value || 'formal'
     };
 
     const coverLetter = generateCoverLetter(data);
-    document.getElementById('previewContent').textContent = coverLetter;
-    document.getElementById('previewModal').style.display = 'block';
+    const previewEl = document.getElementById('previewContent');
+    if (previewEl) previewEl.textContent = coverLetter;
+    openModal('previewModal');
 }
+
+// Initialize preview button handlers on DOM ready
+document.addEventListener('DOMContentLoaded', function() {
+    attachPreviewButtonHandlers();
+    updateLoadDraftButtonState();
+}); 
 
 // Edit functionality
 function editLetter() {
-    const content = document.getElementById('previewContent').textContent;
-    document.getElementById('editTextarea').value = content;
-    document.getElementById('editModal').style.display = 'block';
-}
+    // Close preview modal (if open) and open edit modal
+    closeModal('previewModal');
+    const content = (document.getElementById('previewContent') && document.getElementById('previewContent').textContent) || (document.getElementById('coverLetterContent') && document.getElementById('coverLetterContent').textContent) || '';
+    const textarea = document.getElementById('editTextarea');
+    if (textarea) textarea.value = content;
+    openModal('editModal');
+} 
 
 // Save edited letter
 function saveEditedLetter() {
     const editedContent = document.getElementById('editTextarea').value;
     document.getElementById('coverLetterContent').textContent = editedContent;
     document.getElementById('coverLetterOutput').classList.remove('hidden');
-    document.getElementById('editModal').style.display = 'none';
-    document.getElementById('previewModal').style.display = 'none';
-}
+    closeModal('editModal');
+    closeModal('previewModal');
+} 
 
 // Preview template functionality
 function previewTemplate(templateName) {
@@ -574,7 +765,7 @@ function previewTemplate(templateName) {
 
     const coverLetter = generateCoverLetter({ ...data, template: templateName });
     document.getElementById('templatePreviewContent').textContent = coverLetter;
-    document.getElementById('templatePreviewModal').style.display = 'block';
+    openModal('templatePreviewModal');
 }
 
 // Select template functionality
